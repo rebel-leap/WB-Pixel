@@ -101,7 +101,7 @@ I_out(λ) = I_in(λ) × [1 − A(λ, S)]
 
 ## Use of AI
 
-This was done with the assistance of the AI tool DeepSeek and the AI tool Claude, and possibly other AI tools.
+Work on this project is carried out with the assistance of the AI tool DeepSeek and the AI tool Claude, and possibly other AI tools.
 
 ---
 
