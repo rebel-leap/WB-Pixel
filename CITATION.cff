@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "White Black-Pixel (WB-Pixel): a concept for producing colour by subtraction from a white base"
+type: generic
+authors:
+  - family-names: "Abduljabbar"
+    given-names: "Mohammed Haider"
+date-released: "2026-12-20"
+repository-code: "https://github.com/rebel-leap/WB-Pixel"
+url: "https://github.com/rebel-leap/WB-Pixel"
+license: CC-BY-4.0
+abstract: "A theoretical concept for display colour production: start from full-spectrum white light and subtract unwanted wavelengths with one black layer of variable absorption controlled by a single value S. No prototype exists yet; see docs/en/limits-and-caveats.md."
+keywords:
+  - display
+  - subtractive colour
+  - colorimetry
+  - concept
