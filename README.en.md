@@ -95,7 +95,13 @@ I_out(λ) = I_in(λ) × [1 − A(λ, S)]
 
 ## The inventor
 
-**Mohammed Haider Abduljabbar**, from Iraq, conceived this idea at the age of 12.
+**Mohammed Haider Abduljabbar**, from Iraq.
+
+---
+
+## Use of AI
+
+This project was developed with the assistance of AI tools: Claude, Qwen and DeepSeek, and possibly other AI tools.
 
 ---
 
