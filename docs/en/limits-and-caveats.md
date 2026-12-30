@@ -100,14 +100,20 @@ We estimated this from published values. **These are calculations, not measureme
 | Backlit, typical | 34.5% | 9.2% | 3.8:1 | 20.6 |
 | Reflective, typical | 30.8% | 2.2% | 14.2:1, or 5.6:1 with the surface reflection | 6.4 |
 
-Over the range of published values, white is 23–56% (backlit) or 22–57% (reflective).
+From the highest to the lowest loss we considered, white is 23–56% (backlit) or 22–58% (reflective).
 
 **This result weakens the idea:**
-- **The black layer is the main cause.** In a published measurement a cell with black dye passed 65.6% of the light when open and still 17.4% when closed ([Talukder et al. 2019](https://doi.org/10.1364/OE.27.004480)). Better glass or electrodes cannot raise contrast above what this layer allows.
+- **In the backlit variant the black layer is the main cause.** In a published measurement a cell with black dye passed 65.6% of the light when open and still 17.4% when closed ([Talukder et al. 2019](https://doi.org/10.1364/OE.27.004480)). Better glass or electrodes cannot raise contrast above what this layer allows.
 - **Colours fade,** because the light that leaks through the closed layer is white.
 - **The reflective variant is weaker than electronic ink** in the typical case. Electronic ink reaches 44% white reflectance and a contrast of 23 ([Herle et al. 2024](https://doi.org/10.1117/1.JOM.4.2.020901)).
 - **The backlit variant passes more light than a colour LCD panel** (about 5–10%), because it has no polarisers or colour filters. Its contrast is about a thousand times lower than a good LCD.
 - **The figures are optimistic for colour.** They assume a material whose absorption colour changes with S, and we know of no such material (see point 7).
+
+**What would a material need?** With typical values for everything else:
+- **Backlit:** the closed cell must pass no more than 1.9% of the light for a mean ΔE₀₀ of 3, or 3.2% for a contrast of 20:1.
+- **Reflective:** plain glass caps contrast at 8.7:1 even with a perfect layer. With an anti-reflection coating, a closed cell at 11.6% is enough for 20:1. This assumes the worst case, that all of the surface reflection reaches the eye.
+
+Closing that tightly is not impossible. Published windows that deposit metal go below 0.001% ([Strand et al. 2021](https://doi.org/10.1038/s41560-021-00816-7)). They need up to about 3 minutes to darken and are colour-neutral, so they cannot serve as this display. What is missing is one material that closes tightly, switches fast **and** changes the colour it absorbs.
 
 Aperture in the reflective variant (90%) and glass thickness (1.4 mm) are assumptions. All values, sources and calculations are in the simulator's [optical loss document](https://github.com/rebel-leap/WB-Pixel_Simulator_Web/blob/main/docs/en/09-optical-loss.md), and you can change each value yourself in the simulator.
 
@@ -117,7 +123,7 @@ Aperture in the reflective variant (90%) and glass thickness (1.4 mm) are assump
 
 | Question | Test |
 |--------|-----------|
-| Is there a material that absorbs from 0 to 100%, colourless at S = 0 and fully closing at S = 1? | Measure the transmittance spectrum at different voltages (see the build guide, in Arabic) |
+| Is there a material that absorbs from 0 to 100%, colourless at S = 0 and fully closing at S = 1? | Measure the transmittance spectrum at different voltages (see the [build guide](build-guide.md)) |
 | Does the spectrum's shape change with S as needed for red, green and blue? | Measure the absorption spectrum at many levels and import it into the [simulator](https://rebel-leap.github.io/WB-Pixel_Simulator_Web/) |
 | Is one controller enough? | Compare the material's colours with the paper's table and compute ΔE₀₀ |
 | Are speed and stability sufficient? | Measure response time and repeatability |
