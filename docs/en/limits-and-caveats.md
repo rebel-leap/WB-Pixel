@@ -67,7 +67,7 @@ The idea is that raising S raises absorption. But the paper's table shows, for e
 
 ## 9. The paper's colour table is hard to reach with one layer
 
-In the simulator (a mathematical model with assumed Gaussian absorption bands):
+In the simulator (a mathematical model with assumed Gaussian absorption bands, **without optical loss**; see point 13):
 - The mean colour difference from the paper's table (ΔE₀₀) is about **1.5**, close to what the eye notices in a direct comparison.
 - But **pure red and pure green are harder**: about **7.3** at S = 0.3 (red) and **9** at S = 0.6 (green), a clearly visible difference.
 
@@ -84,6 +84,32 @@ E-reading, design, medical devices, children's screens and virtual reality are *
 ## 12. “Simple structure: two layers”
 
 This describes the **concept**. Any real device also needs substrates, electrodes, encapsulation and drive circuits, and may need polarisers and precision optics; and each pixel needs its white source (or a shared backlight). Comparing with “3 layers” in current displays is a gross simplification, since their structure is also far more complex.
+
+## 13. Optical loss: a real device keeps only part of the light
+
+The equation in the paper has no losses. A real device loses light at every step: at glass surfaces, in transparent electrodes, in the opaque parts of each pixel, and in the black layer itself, which is never perfectly clear and never perfectly closed.
+
+We estimated this from published values. **These are calculations, not measurements of a WB-Pixel device.** We looked at two variants:
+
+- **Backlit:** a white lamp behind the pixel, as in a phone screen. Light crosses the black layer once. This is what the paper describes.
+- **Reflective:** no lamp; a mirror behind the pixel returns room light, as in an e-reader. Light crosses the layer twice. The paper does not describe this variant.
+
+| | White | Black | Contrast | Mean ΔE₀₀ from the paper |
+|---|---|---|---|---|
+| Equation without loss | 100% | 0% | unlimited | 1.5 |
+| Backlit, typical | 34.5% | 9.2% | 3.8:1 | 20.6 |
+| Reflective, typical | 30.8% | 2.2% | 14.2:1, or 5.6:1 with the surface reflection | 6.4 |
+
+Over the range of published values, white is 23–56% (backlit) or 22–57% (reflective).
+
+**This result weakens the idea:**
+- **The black layer is the main cause.** In a published measurement a cell with black dye passed 65.6% of the light when open and still 17.4% when closed ([Talukder et al. 2019](https://doi.org/10.1364/OE.27.004480)). Better glass or electrodes cannot raise contrast above what this layer allows.
+- **Colours fade,** because the light that leaks through the closed layer is white.
+- **The reflective variant is weaker than electronic ink** in the typical case. Electronic ink reaches 44% white reflectance and a contrast of 23 ([Herle et al. 2024](https://doi.org/10.1117/1.JOM.4.2.020901)).
+- **The backlit variant passes more light than a colour LCD panel** (about 5–10%), because it has no polarisers or colour filters. Its contrast is about a thousand times lower than a good LCD.
+- **The figures are optimistic for colour.** They assume a material whose absorption colour changes with S, and we know of no such material (see point 7).
+
+Aperture in the reflective variant (90%) and glass thickness (1.4 mm) are assumptions. All values, sources and calculations are in the simulator's [optical loss document](https://github.com/rebel-leap/WB-Pixel_Simulator_Web/blob/main/docs/en/09-optical-loss.md), and you can change each value yourself in the simulator.
 
 ---
 
